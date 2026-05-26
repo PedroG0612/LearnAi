@@ -1,0 +1,221 @@
+/* ==========================================================================
+   ESTILOS DA PÁGINA HOME — IDENTIDADE CURSO EM VÍDEO
+   ========================================================================== */
+
+.home-container {
+  min-height: 100vh;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   NAVBAR SUPERIOR (TEMA AZUL PRINCIPAL)
+   ========================================================================== */
+.home-navbar {
+  background-color: var(--blue-main);
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.home-brand {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-nav-menu {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.home-nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.home-nav-link:hover {
+  color: var(--cyan);
+}
+
+.home-navbar-btn {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.home-navbar-btn:hover {
+  background-color: var(--white);
+  color: var(--blue-main);
+  border-color: var(--white);
+}
+
+/* ==========================================================================
+   HERO SECTION (TEMA AZUL PRINCIPAL)
+   ========================================================================== */
+.hero {
+  background-color: var(--blue-main);
+  color: var(--white);
+  padding: 80px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.hero-copy p {
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 36px;
+  line-height: 1.6;
+  max-width: 580px;
+}
+
+.hero-btn {
+  background-color: var(--white);
+  color: var(--blue-main);
+  padding: 16px 40px;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  display: inline-block;
+  transition: var(--transition);
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  color: var(--blue-btn);
+  background-color: var(--white);
+}
+
+.hero-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-illustration svg {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.15));
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   SEÇÃO DE CURSOS
+   ========================================================================== */
+.courses-section {
+  padding: 70px 24px 90px;
+  background-color: var(--bg);
+}
+
+.courses-section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.courses-section-header h2 {
+  font-size: 2.2rem;
+  color: var(--text);
+  margin-bottom: 12px;
+  position: relative;
+  display: inline-block;
+}
+
+.courses-section-header p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   ANIMAÇÕES E RESPONSIVIDADE
+   ========================================================================== */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@media (max-width: 900px) {
+  .home-navbar {
+    padding: 16px 24px;
+  }
+  
+  .home-nav-menu {
+    display: none; /* Simplificação em mobile */
+  }
+
+  .hero {
+    padding: 50px 24px;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-copy {
+    align-items: center;
+  }
+
+  .hero-copy p {
+    margin-bottom: 24px;
+  }
+}
+
+/* Rodapé */
+.home-footer {
+  margin-top: auto;
+  background-color: var(--white);
+  border-top: 1px solid var(--gray-light);
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}

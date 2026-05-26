@@ -1,0 +1,214 @@
+/* ==========================================================================
+   ESTILOS DA PÁGINA DE CADASTRO — IDENTIDADE CURSO EM VÍDEO
+   ========================================================================== */
+
+.register-page {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--white);
+  overflow-x: hidden;
+}
+
+/* Coluna Esquerda: Fundo Azul Elétrico com Logotipo e Impacto */
+.register-side-left {
+  flex: 1.2;
+  background-color: var(--blue-main); /* #0827ff */
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--white);
+}
+
+.register-left-content {
+  max-width: 480px;
+  width: 100%;
+}
+
+.register-left-logo {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.register-left-title {
+  font-size: clamp(2rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.register-left-subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
+
+/* Coluna Direita: Fundo Branco com Formulário Centralizado */
+.register-side-right {
+  flex: 1;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--white);
+}
+
+.register-form-container {
+  width: 100%;
+  max-width: 380px;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px; /* Ligeiramente menor para comportar mais campos sem transbordar */
+}
+
+.register-form h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.register-form p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+/* Caixa de Erro */
+.register-error {
+  background-color: #fff0f1;
+  border: 1px solid #ffdcd6;
+  color: #ff3838;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Grupos de Formuário e Inputs Arredondados com borda #eeeeee */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.form-group input {
+  width: 100%;
+  border: 1px solid var(--gray-light); /* Borda #eeeeee */
+  border-radius: 10px;
+  padding: 10px 14px;
+  background-color: #fafafa;
+  color: var(--text);
+  outline: none;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.form-group input:focus {
+  border-color: var(--blue-main);
+  background-color: var(--white);
+  box-shadow: 0 0 0 3px rgba(8, 39, 255, 0.1);
+}
+
+/* Botão Azul #0029ff Full Width Arredondado */
+.btn-register {
+  width: 100%;
+  background-color: var(--blue-btn); /* #0029ff */
+  color: var(--white);
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 999px; /* Totalmente arredondado */
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 41, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+  margin-top: 6px;
+}
+
+.btn-register:hover {
+  background-color: var(--blue-main); /* #0827ff */
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 41, 255, 0.25);
+}
+
+.btn-register:active {
+  transform: translateY(0);
+}
+
+/* Navegação rodapé */
+.register-footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.register-footer a {
+  color: var(--blue-main);
+  font-weight: 700;
+}
+
+.register-footer a:hover {
+  color: var(--blue-btn);
+  text-decoration: underline;
+}
+
+/* Box de Benefícios */
+.register-benefits {
+  margin-top: 20px;
+  background-color: #f0f7ff;
+  border: 1px solid var(--card-bg);
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.register-benefits h4 {
+  margin-bottom: 8px;
+  color: var(--blue-main);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.register-benefits ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.register-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+/* Responsividade: Oculta coluna esquerda no mobile */
+@media (max-width: 900px) {
+  .register-side-left {
+    display: none;
+  }
+}

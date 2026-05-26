@@ -1,0 +1,81 @@
+/* ==========================================================================
+   ESTILOS DA PÁGINA DE CURSOS — IDENTIDADE CURSO EM VÍDEO
+   ========================================================================== */
+
+.courses-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.courses-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0;
+}
+
+.courses-header p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* Filtros por Categoria em Formato Pill (Pílula) */
+.courses-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  background-color: var(--white);
+  border: 1px solid var(--gray-light);
+  color: var(--text-muted);
+  padding: 10px 24px;
+  border-radius: 999px; /* Formato Pílula */
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--blue-main);
+  color: var(--blue-main);
+}
+
+/* Estado Ativo: fundo azul claro, borda e texto em azul elétrico */
+.filter-btn.active {
+  background-color: var(--card-bg); /* #dff0ff */
+  border-color: var(--blue-main); /* #0827ff */
+  color: var(--blue-main);
+}
+
+/* Grid de Cursos (4 Colunas Responsivo - Igual à Home e Dashboard) */
+.courses-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(1, 1fr);
+  margin-bottom: 40px;
+}
+
+@media (min-width: 600px) {
+  .courses-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .courses-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .courses-filter {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+}

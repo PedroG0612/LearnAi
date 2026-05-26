@@ -1,0 +1,142 @@
+/* ==========================================================================
+   ESTILOS DO TIMER POMODORO (STUDY TIMER) — LIGHT THEME
+   ========================================================================== */
+
+.study-timer {
+  background: #ffffff; /* Fundo branco puro */
+  border: 1px solid #eeeeee; /* Borda fina */
+  border-radius: 26px;
+  padding: 34px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  color: #111111;
+}
+
+.timer-header {
+  margin-bottom: 30px;
+}
+
+.timer-header h2 {
+  margin: 0;
+  color: #111111;
+  font-size: 1.6rem;
+}
+
+.timer-header p {
+  margin-top: 8px;
+  color: #666666;
+  font-size: 0.95rem;
+}
+
+.timer-display {
+  margin: 30px 0;
+  padding: 42px;
+  background: #f8fafc; /* Fundo leve */
+  border: 1px solid #eeeeee;
+  border-radius: 24px;
+  transition: all 0.3s ease;
+}
+
+.timer-display.running {
+  box-shadow: 0 0 20px rgba(8, 39, 255, 0.1);
+  border-color: rgba(8, 39, 255, 0.2);
+}
+
+.time {
+  font-size: 4.6rem;
+  font-weight: 800;
+  color: var(--blue-main, #0827ff); /* Azul elétrico para os dígitos */
+  font-family: "Courier New", monospace;
+  letter-spacing: 6px;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.timer-controls button {
+  flex: 1;
+  max-width: 200px;
+  padding: 14px 18px;
+  border-radius: 12px;
+}
+
+/* Customizações dos botões no light theme */
+.timer-controls .btn-primary {
+  background-color: var(--blue-btn, #0029ff);
+  color: #ffffff;
+}
+
+.timer-controls .btn-outline {
+  border: 2px solid #eeeeee;
+  color: #444444;
+}
+
+.timer-controls .btn-outline:hover {
+  background-color: #f3f4f6;
+  border-color: #d1d5db;
+  color: #111111;
+}
+
+.timer-breaks {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.timer-breaks button {
+  flex: 0 1 auto;
+  min-width: 130px;
+  padding: 12px 18px;
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.timer-breaks button:hover {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+.timer-breaks button.active {
+  background-color: var(--blue-main, #0827ff);
+  color: #ffffff;
+  border-color: var(--blue-main, #0827ff);
+}
+
+.timer-info {
+  padding: 18px 20px;
+  background: #eff6ff; /* Azul suave para informação */
+  border-left: 4px solid var(--blue-main, #0827ff);
+  border-radius: 12px;
+  text-align: left;
+}
+
+.timer-info p {
+  margin: 0;
+  color: #1e3a8a;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .time {
+    font-size: 3rem;
+  }
+
+  .timer-controls {
+    flex-direction: column;
+  }
+
+  .timer-controls button {
+    max-width: 100%;
+  }
+}

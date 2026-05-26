@@ -1,0 +1,175 @@
+/* ==========================================================================
+   ESTILOS DO DASHBOARD — IDENTIDADE CURSO EM VÍDEO
+   ========================================================================== */
+
+.dashboard-header {
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboard-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0;
+}
+
+.dashboard-header p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* Grid de Estatísticas em Linha */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+/* Seções Internas do Dashboard */
+.dashboard-section {
+  margin-bottom: 48px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* Grid de Cursos (Igual ao da Home: 4 colunas responsivo) */
+.dashboard-courses-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(1, 1fr);
+  margin-bottom: 32px;
+}
+
+@media (min-width: 600px) {
+  .dashboard-courses-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-courses-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Cards de Recomendações e Ações rápidas */
+.recommendations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.recommendation-card {
+  padding: 24px;
+  background-color: var(--white); /* Fundo Branco */
+  border: 1px solid var(--gray-light);
+  border-radius: 20px;
+  transition: var(--transition);
+}
+
+.recommendation-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--card-bg);
+  box-shadow: 0 8px 24px rgba(0, 41, 255, 0.04);
+}
+
+.recommendation-card h3 {
+  color: var(--blue-main); /* Título em azul principal */
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+}
+
+.recommendation-card p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.recommendation-card .btn-primary {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Ajustes Responsivos */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendations {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- SKELETON LOADER ANIMATIONS --- */
+.dashboard-loading-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.skeleton-card {
+  height: 120px;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: loading-skeleton 1.5s infinite;
+  border-radius: 20px;
+}
+
+.skeleton-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skeleton-title {
+  width: 200px;
+  height: 28px;
+  background: #e5e7eb;
+  border-radius: 4px;
+}
+
+.skeleton-courses-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.skeleton-course-card {
+  height: 240px;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: loading-skeleton 1.5s infinite;
+  border-radius: 20px;
+}
+
+@keyframes loading-skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

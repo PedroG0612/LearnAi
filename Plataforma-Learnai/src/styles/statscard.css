@@ -1,0 +1,60 @@
+/* ==========================================================================
+   ESTILOS DOS CARDS DE ESTATÍSTICA — LIGHT MODE
+   ========================================================================== */
+
+.stats-card {
+  background-color: var(--white);
+  border: 1px solid var(--gray-light);
+  border-radius: 20px;
+  padding: 24px;
+  transition: var(--transition);
+}
+
+.stats-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--card-bg);
+  box-shadow: 0 6px 18px rgba(0, 41, 255, 0.04);
+}
+
+.stats-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.stats-icon {
+  font-size: 1.8rem;
+}
+
+.stats-header h4 {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+  font-weight: 700;
+}
+
+.stats-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--blue-main);
+  margin-bottom: 8px;
+}
+
+.stats-trend {
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.stats-trend.positive {
+  color: var(--badge-green);
+}
+
+.stats-trend.negative {
+  color: #ff3838;
+}
