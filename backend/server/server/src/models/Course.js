@@ -14,20 +14,14 @@ const query = (sql, params) => {
 };
 
 /**
- * Busca todos os cursos, incluindo o progresso calculado em tempo real para o usuário.
+ * Busca todos os cursos com progresso hardcoded (exemplo).
  * Suporta filtragem por categoria.
  * @param {number} userId - ID do usuário autenticado.
  * @param {string} [category] - Categoria opcional para filtrar os cursos.
  */
 const getCourses = async (userId, category = null) => {
-  let sql = `
-    SELECT c.*, 
-           COALESCE(ucp.completed_lessons, 0) AS completed_lessons,
-           COALESCE(ucp.percentage, 0) AS progress_percentage
-    FROM courses c
-    LEFT JOIN user_course_progress ucp ON ucp.course_id = c.id AND ucp.user_id = ?
-  `;
-  const params = [userId];
+  let sql = "SELECT c.*, 0 AS completed_lessons, c.total_lessons, 0 AS progress_percentage FROM courses c";
+  const params = [];
 
   if (category) {
     sql += " WHERE c.category = ?";

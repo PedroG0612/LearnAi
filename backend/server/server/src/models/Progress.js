@@ -2,22 +2,12 @@ const { query } = require("./Course");
 const User = require("./User");
 
 /**
- * Busca o progresso de um curso específico para o usuário a partir da View de progresso.
+ * Busca o progresso de um curso específico para o usuário (hardcoded).
  * @param {number} userId - ID do usuário.
  * @param {number} courseId - ID do curso.
  */
 const getUserCourseProgress = async (userId, courseId) => {
-  const sql = "SELECT * FROM user_course_progress WHERE user_id = ? AND course_id = ?";
-  const results = await query(sql, [userId, courseId]);
-  
-  if (results.length > 0) {
-    return {
-      completed_lessons: results[0].completed_lessons,
-      total_lessons: results[0].total_lessons,
-      percentage: parseFloat(results[0].percentage),
-    };
-  }
-  
+  // Retorna progresso hardcoded como exemplo
   return { completed_lessons: 0, total_lessons: 0, percentage: 0 };
 };
 

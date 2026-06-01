@@ -10,16 +10,6 @@ import StudyRoom from "./pages/StudyRoom";
 import AIChat from "./pages/AIChat";
 import ProtectedRoute from "./components/ProtectedRoute";
 
-// Admin Imports
-import AdminLogin from "./pages/admin/AdminLogin";
-import AdminPrivateRoute from "./components/AdminPrivateRoute";
-import AdminLayout from "./components/admin/AdminLayout";
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import AdminCourses from "./pages/admin/AdminCourses";
-import AdminCourseForm from "./pages/admin/AdminCourseForm";
-import AdminUsers from "./pages/admin/AdminUsers";
-import AdminUserDetail from "./pages/admin/AdminUserDetail";
-
 function App() {
   return (
     <BrowserRouter>
@@ -77,24 +67,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
-        {/* Rotas do Painel Administrativo */}
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route
-          path="/admin/*"
-          element={
-            <AdminPrivateRoute>
-              <AdminLayout />
-            </AdminPrivateRoute>
-          }
-        >
-          <Route path="dashboard" element={<AdminDashboard />} />
-          <Route path="courses" element={<AdminCourses />} />
-          <Route path="courses/new" element={<AdminCourseForm />} />
-          <Route path="courses/:id" element={<AdminCourseForm />} />
-          <Route path="users" element={<AdminUsers />} />
-          <Route path="users/:id" element={<AdminUserDetail />} />
-        </Route>
 
         {/* Rota padrão */}
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -5,16 +5,13 @@
 CREATE DATABASE IF NOT EXISTS learnai;
 USE learnai;
 
--- Drop views and tables if they exist to avoid column mismatch errors
+-- Drop tables if they exist to avoid column mismatch errors
 -- Disable foreign key checks to drop tables with dependencies
 SET FOREIGN_KEY_CHECKS = 0;
-DROP VIEW IF EXISTS user_course_progress;
 DROP TABLE IF EXISTS user_lesson_progress;
 DROP TABLE IF EXISTS user_xp_history;
 DROP TABLE IF EXISTS lessons;
 DROP TABLE IF EXISTS courses;
-DROP TABLE IF EXISTS admin_logs;
-DROP TABLE IF EXISTS admins;
 DROP TABLE IF EXISTS users;
 -- Also drop any old tables that might exist from previous implementations
 DROP TABLE IF EXISTS progress;
@@ -90,23 +87,6 @@ CREATE TABLE IF NOT EXISTS user_xp_history (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
-
--- 6. VIEW de Progresso do Usuário por Curso (Calcula dinamicamente a % real do banco)
-CREATE OR REPLACE VIEW user_course_progress AS
-SELECT 
-    u.id AS user_id,
-    c.id AS course_id,
-    COALESCE(SUM(CASE WHEN ulp.completed = 1 THEN 1 ELSE 0 END), 0) AS completed_lessons,
-    COALESCE(c.total_lessons, 0) AS total_lessons,
-    CASE 
-        WHEN COALESCE(c.total_lessons, 0) = 0 THEN 0
-        ELSE ROUND((COALESCE(SUM(CASE WHEN ulp.completed = 1 THEN 1 ELSE 0 END), 0) * 100.0) / c.total_lessons, 2)
-    END AS percentage
-FROM users u
-CROSS JOIN courses c
-LEFT JOIN lessons l ON l.course_id = c.id
-LEFT JOIN user_lesson_progress ulp ON ulp.lesson_id = l.id AND ulp.user_id = u.id
-GROUP BY u.id, c.id, c.total_lessons;
 
 
 -- =====================================================================
@@ -189,32 +169,3 @@ ON DUPLICATE KEY UPDATE id=1;
 -- Limpar e reinicializar o progresso de aulas do usuário 1 (tudo zerado para iniciar jornada do zero)
 DELETE FROM user_lesson_progress WHERE user_id = 1;
 DELETE FROM user_xp_history WHERE user_id = 1;
-
-
--- =====================================================================
--- ADMINISTRAÇÃO E LOGS DE AUDITORIA
--- =====================================================================
-
-CREATE TABLE IF NOT EXISTS admins (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(255) NOT NULL,
-  email VARCHAR(255) UNIQUE NOT NULL,
-  password VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS admin_logs (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  admin_id INT NOT NULL,
-  action VARCHAR(255) NOT NULL,
-  target_type ENUM('course', 'lesson', 'user') NOT NULL,
-  target_id INT NOT NULL,
-  description TEXT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE CASCADE
-);
-
--- Inserir o admin padrão com a senha 'Admin@2024' (hashada em bcrypt)
-INSERT INTO admins (id, name, email, password) VALUES
-(1, 'Administrador LearnAI', 'admin@learnai.com', '$2b$10$Si0zan2YEPWDPbkrIBWRm.StweEa3SId5sB8/XwWN4.eoCkOxUide')
-ON DUPLICATE KEY UPDATE id=1;

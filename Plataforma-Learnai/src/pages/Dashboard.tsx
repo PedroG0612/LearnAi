@@ -100,17 +100,6 @@ const Dashboard = () => {
             <p>Acompanhe seu progresso e continue sua jornada inteligente de estudos com o LearnAI.</p>
           </div>
 
-          {/* Tratamento de Erro Amigável */}
-          {error && (
-            <div className="alert alert-danger" role="alert" style={{ borderRadius: "12px", padding: "16px", margin: "20px 0" }}>
-              <h4>⚠️ Erro na sincronização</h4>
-              <p>{error}</p>
-              <button onClick={loadDashboardData} className="btn-primary mt-2" style={{ padding: "8px 16px", fontSize: "13px" }}>
-                🔄 Tentar Novamente
-              </button>
-            </div>
-          )}
-
           {loading ? (
             /* ESQUELETO DE CARREGAMENTO (SKELETON LOADER) */
             <div className="dashboard-loading-skeleton">

@@ -194,13 +194,9 @@ const Profile = () => {
               <div className="spinner"></div>
               <p>Carregando perfil do estudante...</p>
             </div>
-          ) : error || !profileUser ? (
+          ) : !profileUser ? (
             <div className="profile-error-banner">
-              <h4>⚠️ Falha na sincronização</h4>
-              <p>{error || "Usuário não encontrado."}</p>
-              <button onClick={loadProfile} className="btn-retry-profile">
-                🔄 Tentar novamente
-              </button>
+              <h4>Usuário não encontrado.</h4>
             </div>
           ) : (
             <>
