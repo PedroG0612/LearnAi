@@ -1,0 +1,88 @@
+/* ==========================================================================
+   ESTILOS DO CHAT DE INTELIGÊNCIA ARTIFICIAL — LIGHT THEME
+   ========================================================================= */
+
+.ai-chat-container {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 1.5fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Painéis laterais de Dicas/Exemplos */
+.ai-info,
+.ai-examples {
+  background: #ffffff; /* Fundo branco puro */
+  border: 1px solid #eeeeee; /* Borda fina clara */
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  color: #111111;
+}
+
+.ai-info h3 {
+  color: #111111;
+  margin-bottom: 18px;
+  font-size: 1.25rem;
+}
+
+.ai-info ul {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.ai-info li {
+  color: #555555;
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.chat-section {
+  animation: fadeIn 0.5s ease;
+}
+
+.ai-examples h3 {
+  color: #111111;
+  margin-bottom: 18px;
+  font-size: 1.25rem;
+}
+
+.example-questions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+/* Botões de pergunta modelo */
+.example-btn {
+  background: #f9fafb;
+  border: 1px solid #eeeeee;
+  color: #333333;
+  padding: 16px 18px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.example-btn:hover {
+  background: #eff6ff; /* Destaque azul claro */
+  border-color: #bfdbfe;
+  color: var(--blue-main, #0827ff);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .ai-chat-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .example-questions {
+    grid-template-columns: 1fr;
+  }
+}

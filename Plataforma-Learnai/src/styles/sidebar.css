@@ -1,0 +1,142 @@
+/* ==========================================================================
+   ESTILOS DA SIDEBAR ESQUERDA — IDENTIDADE CURSO EM VÍDEO
+   ========================================================================== */
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background-color: var(--white); /* Fundo Branco */
+  border-right: 1px solid var(--gray-light); /* Borda direita cinza clara */
+  padding: 36px 20px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+/* Logotipo da Marca no Topo */
+.sidebar-brand {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.sidebar-brand h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--blue-main); /* Texto Azul Principal */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Navegação Vertical */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: var(--text-muted);
+  font-weight: 600;
+  border-radius: 8px;
+  transition: var(--transition);
+  border-left: 3px solid transparent; /* Reserva espaço para a borda do item ativo */
+}
+
+.nav-item:hover {
+  color: var(--blue-main);
+  background-color: var(--bg);
+}
+
+/* Estado Ativo: fundo azul claro, texto azul elétrico e borda esquerda de 3px */
+.nav-item.active {
+  background-color: var(--card-bg); /* #dff0ff */
+  color: var(--blue-main); /* #0827ff */
+  border-left: 3px solid var(--blue-main); /* 3px solid #0827ff */
+  border-radius: 0 8px 8px 0; /* Suave acabamento após a borda lateral */
+  font-weight: 700;
+}
+
+/* Bloco de Estatísticas do Usuário no rodapé da Sidebar */
+.sidebar-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 16px;
+  background-color: #f0f7ff; /* Azul bem suave para painel de progresso */
+  border-radius: 16px;
+  border: 1px solid var(--card-bg);
+  margin-top: auto; /* Empurra para o rodapé */
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.stat-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--blue-btn);
+}
+
+/* Botão de Sair em Vermelho Suave */
+.btn-logout {
+  width: 100%;
+  background-color: #fff0f1; /* Vermelho muito suave no fundo */
+  border: 1px solid #ffdcd6;
+  color: #ff3838; /* Texto em vermelho destacado */
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.btn-logout:hover {
+  background-color: #ff3838;
+  border-color: #ff3838;
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(255, 56, 56, 0.2);
+}
+
+/* Adaptabilidade Mobile */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid var(--gray-light);
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .sidebar-stats {
+    margin-top: 0;
+  }
+}

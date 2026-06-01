@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   VARIÁVEIS DE CORES E IDENTIDADE VISUAL
+   ========================================================================== */
+:root {
+  --blue-main: #0827ff;      /* Fundo azul elétrico principal (Hero) */
+  --blue-btn: #0029ff;       /* Azul forte para botões de ação e destaque */
+  --cyan: #52e6ff;           /* Ciano brilhante para contrastes e detalhes */
+  --bg: #f8f8f8;             /* Fundo cinza ultraclaro da plataforma */
+  --white: #ffffff;          /* Branco puro para painéis e sidebars */
+  --text: #111111;           /* Texto escuro de alta legibilidade */
+  --text-muted: #666666;     /* Texto secundário em cinza */
+  --gray-light: #eeeeee;     /* Cinza claro para bordas e divisores */
+  --card-bg: #dff0ff;        /* Azul bem claro para fundo de cards (Curso em Vídeo) */
+  --badge-green: #2ec76b;    /* Verde brilhante para badge de gratuidade */
+  
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   RESET E CONFIGURAÇÕES GLOBAIS
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+  background-color: var(--bg);
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   TIPOGRAFIA
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+}
+
+a {
+  color: var(--blue-main);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--blue-btn);
+}
+
+/* ==========================================================================
+   COMPONENTES E ELEMENTOS COMUNS
+   ========================================================================== */
+button {
+  font-family: var(--font-family);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Inputs globais */
+input,
+textarea,
+select {
+  width: 100%;
+  font-family: var(--font-family);
+  background-color: var(--white);
+  border: 1px solid var(--gray-light);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 12px;
+  outline: none;
+  transition: var(--transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--blue-main);
+  box-shadow: 0 0 0 3px rgba(8, 39, 255, 0.1);
+}
+
+/* Botões utilitários */
+.btn-primary {
+  background-color: var(--blue-btn);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 41, 255, 0.15);
+}
+
+.btn-primary:hover {
+  background-color: var(--blue-main);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 41, 255, 0.25);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--blue-main);
+  border: 2px solid var(--blue-main);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.btn-outline:hover {
+  background-color: rgba(8, 39, 255, 0.05);
+  border-color: var(--blue-btn);
+  color: var(--blue-btn);
+}
+
+/* ==========================================================================
+   ESTRUTURA E LAYOUTS
+   ========================================================================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 260px; /* Alinhamento correto com a Sidebar */
+  padding: 40px;
+  background-color: var(--bg);
+  min-height: 100vh;
+  transition: var(--transition);
+}
+
+.main-content > .container {
+  padding-top: 30px;
+}
+
+/* Grid Responsivo (Mobile 1 col, Tablet 2 col, Desktop 4 col) */
+.grid-4 {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 600px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ==========================================================================
+   ANIMAÇÕES E EFEITOS
+   ========================================================================== */
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE GERAL
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 0; /* No tablet/mobile a sidebar fica no topo ou recolhe */
+    padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    padding: 16px;
+  }
+}
